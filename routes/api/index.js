@@ -1,5 +1,9 @@
-// Export all models from one place
-const User = require('./User');
-const Note = require('./Note');
+const router = require('express').Router();
+const userRoutes = require('./userRoutes');
+const noteRoutes = require('./noteRoutes');
 
-module.exports = { User, Note };
+// /api/users and /api/notes
+router.use('/users', userRoutes);
+router.use('/notes', noteRoutes);
+
+module.exports = router;
